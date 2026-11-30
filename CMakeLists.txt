@@ -1,17 +1,9 @@
+cmake_minimum_required(VERSION 3.5)
 
-idf_component_register(
-    SRCS
-        "main.c"
-        "audio_input.c"
-
-    INCLUDE_DIRS
-        "."
-        "include"
-
-    REQUIRES
-        esp-sr
-        esp_driver_i2s
-        esp_driver_gpio
+set(EXTRA_COMPONENT_DIRS
+    "${CMAKE_CURRENT_LIST_DIR}/../components"
 )
 
-component_compile_options(-w)
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+
+project(speech_commands_recognition)
